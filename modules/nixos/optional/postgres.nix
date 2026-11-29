@@ -1,8 +1,14 @@
 {
-  flake.modules.nixos.postgres = {
-    services.postgresql.enable = true;
+  flake.modules.nixos.postgres =
+    { config, lib, ... }:
+    {
+      services.postgresql.enable = true;
 
-    custom.imp.root.directories = [ "/var/lib/postgresql" ];
+      services.postgresql.authentication = lib.optionalString (config.users.users ? hydra) ''
+        local all hydra peer map=hydra
+      '';
 
-  };
+      custom.imp.root.directories = [ "/var/lib/postgresql" ];
+
+    };
 }
