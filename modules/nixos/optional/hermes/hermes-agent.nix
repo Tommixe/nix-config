@@ -2,14 +2,31 @@
 {
   flake.modules.nixos.hermes-agent =
 
-    { config, ... }: {
+    { config, ... }:
+    let
+      user = config.global-var.user01;
+      userHome = config.users.users.${user}.home;
+      hermesGroup = config.services.hermes-agent.group;
+    in
+    {
 
       imports = [ inputs.hermes-agent.nixosModules.default ];
 
       services.hermes-agent = {
         enable = true;
-        container.enable = true;
-        container.hostUsers = [ config.global-var.user01 ];
+        container = {
+          enable = true;
+          # Podman instead of Docker. The podman module persists /var/lib/containers,
+          # so the image and the container's writable layer survive reboots.
+          backend = "podman";
+          hostUsers = [ user ];
+          extraVolumes = [
+            # Read-only skills shared with the agent (see settings.skills.external_dirs)
+            "${userHome}/skills:/skills:ro"
+            # Shared read-write folder between user01 and the agent
+            "${userHome}/hermes:/hermes:rw"
+          ];
+        };
         #settings.model.default = "anthropic/claude-sonnet-4";
         environmentFiles = [ config.sops.secrets."hermes-env".path ];
         addToSystemPackages = true;
@@ -20,17 +37,25 @@
             base_url = "https://openrouter.ai/api/v1";
             default = "openrouter/free";
           };
-          toolsets = [ "all" ];
-          max_turns = 100;
+          # Top-level `toolsets` is deprecated and ignored, use per-platform toolsets
+          platform_toolsets = {
+            cli = [ "all" ];
+          };
+          # terminal.cwd is left to the module default (/data/workspace in the container)
           terminal = {
             backend = "local";
-            cwd = ".";
             timeout = 180;
           };
           compression = {
             enabled = true;
             threshold = 0.85;
-            summary_model = "openrouter/free";
+          };
+          # compression.summary_model is deprecated, configure it here instead
+          auxiliary = {
+            compression = {
+              provider = "openrouter";
+              model = "openrouter/free";
+            };
           };
           memory = {
             memory_enabled = true;
@@ -45,16 +70,23 @@
             verbose = false;
           };
           skills = {
-            external_dirs = [
-              "~/skills"
-              ];
+            # Path inside the container, mounted from ~/skills on the host
+            external_dirs = [ "/skills" ];
           };
         };
 
       };
 
+      # Bind-mount sources must exist before the container is created.
+      # Group hermes + setgid so both user01 and the agent can write to ~/hermes.
+      systemd.tmpfiles.rules = [
+        "d ${userHome}/skills 0750 ${user} ${hermesGroup} - -"
+        "d ${userHome}/hermes 2770 ${user} ${hermesGroup} - -"
+      ];
+
       sops.secrets."hermes-env" = {
         sopsFile = ./hermes.yaml;
+        restartUnits = [ "hermes-agent.service" ];
       };
 
       custom.imp.root.directories = [

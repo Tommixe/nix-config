@@ -40,6 +40,7 @@
         yubikey
         #incus
         virt-manager
+        podman # container runtime for hermes-agent, persists /var/lib/containers
         hermes-agent
       ];
     
