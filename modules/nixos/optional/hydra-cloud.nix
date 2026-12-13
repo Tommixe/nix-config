@@ -9,7 +9,7 @@
       ...
     }:
     {
-      imports = [ inputs.self.modules.nixos.hydra ];
+      imports = [ inputs.self.modules.nixos.hydra-grpc ];
 
 
       services = {
