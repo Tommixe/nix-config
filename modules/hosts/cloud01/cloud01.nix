@@ -24,8 +24,8 @@
         nginx
         postgres
         zabbix-server
-        hydra-cloud
-        hydra-machines
+        #hydra-cloud
+        #hydra-machines
         acme
         binary-cache-cloud
         pii
