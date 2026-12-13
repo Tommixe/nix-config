@@ -6,11 +6,11 @@
 
       config,
       pkgs,
-      outputs,
+      inputs,
       ...
     }:
     let
-      coordinator = outputs.nixosConfigurations.cloud01.config;
+      coordinator = inputs.self.nixosConfigurations.cloud01.config;
     in
     {
 
