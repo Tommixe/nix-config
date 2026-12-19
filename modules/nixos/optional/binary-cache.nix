@@ -3,19 +3,17 @@
     { config, pkgs, ... }:
     {
 
-      services = {
-        nix-serve = {
-          enable = true;
-          secretKeyFile = config.sops.secrets.cache-sig-key.path;
-          package = pkgs.nix-serve;
-        };
+     
+      services.harmonia = {
+        cache.enable = true;
+        signKeyPaths = [ config.sops.secrets.cache-sig-key.path ];
       };
 
+    
       sops.secrets.cache-sig-key = {
         sopsFile = ../../hosts/${config.networking.hostName}/secrets.yaml;
       };
 
-      systemd.services.nix-serve.environment.HOME = "/";
 
     };
 }
