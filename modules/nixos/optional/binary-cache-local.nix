@@ -5,7 +5,7 @@
 
       imports = [ inputs.self.modules.nixos.binary-cache ];
 
-
+      /*
       services = {
         nginx.virtualHosts."ws02cache.tzero.it" = {
           forceSSL = true;
@@ -18,6 +18,7 @@
           '';
         };
       };
+      */
 
 
     };

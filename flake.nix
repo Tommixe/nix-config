@@ -5,13 +5,16 @@
     extra-substituters = [
       "https://cache.nixos.org"
       "https://cachecloud.tzero.it"
+      "https://public.gradient.ci/cache/main"
     ];
     extra-trusted-public-keys = [
       "cachecloud.tzero.it:0d35aEumDjIuR27iqi5FgnFPmM1ppRpsu43aQx6xcpM="
       "cache.tzero.it:C3XpjhEEHIEz9Ygh5ZjTlv7Gh4a0In09hY66hmssDls="
+      "public.gradient.ci-main:qmxRE+saUvhNa3jqaCMWje+feVU77TjABchZrPGf7A8="
     ];
   };
 
+ 
   inputs = {
 
     #https://nixos.org/channels/nixos-unstable
