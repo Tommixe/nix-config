@@ -40,7 +40,7 @@
         auto-upgrade
         postgres
         ssh-serve-store
-        #gradient
+        gradient
       ];
     
     nixpkgs.config.allowUnfree = true;

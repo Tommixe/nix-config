@@ -84,7 +84,7 @@ Per-system overlays in `modules/nixos/flake-parts/nixpkgs.nix` expose `pkgs.unst
 
 ## Hermes Agent
 
-`modules/nixos/optional/hermes/` deploys Nous Hermes as a containerized LLM agent. OpenRouter provider, kawaii personality, sops-encrypted env file.
+`modules/nixos/optional/hermes/` deploys Nous Hermes as a containerized LLM agent. OpenRouter provider, kawaii personality, sops-encrypted env file. Runs in a Podman container (host must import the `podman` module so `/var/lib/containers` persists). Host folders `~/skills` (read-only, at `/skills`) and `~/hermes` (read-write, at `/hermes`) of user01 are mounted into the container.
 
 ## Custom Modules
 

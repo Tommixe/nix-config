@@ -46,6 +46,7 @@
           commonHttpConfig = ''
             ${realIpsFromList cfipv4}
             ${realIpsFromList cfipv6}
+            set_real_ip_from ${config.global-var.ip-pfsense}; 
             real_ip_header CF-Connecting-IP;
           '';
 

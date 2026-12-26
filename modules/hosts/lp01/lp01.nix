@@ -40,7 +40,10 @@
         yubikey
         #incus
         virt-manager
-        hermes-agent
+        #podman # container runtime for hermes-agent, persists /var/lib/containers
+        docker
+        portainer
+        hermes-docker
       ];
     
     nixpkgs.config.allowUnfree = true;
@@ -54,10 +57,10 @@
     networking.networkmanager.enable = true; # Easiest to use and most distros use this by default.
 
     # Enable fractional scaling
-    services.desktopManager.gnome.extraGSettingsOverrides= ''
-      [org.gnome.mutter]
-      experimental-features=['scale-monitor-framebuffer', 'xwayland-native-scaling']
-    '';
+    #services.desktopManager.gnome.extraGSettingsOverrides= ''
+    #  [org.gnome.mutter]
+    #  experimental-features=['scale-monitor-framebuffer', 'xwayland-native-scaling']
+    #'';
 
     system.stateVersion = "25.05";
 
