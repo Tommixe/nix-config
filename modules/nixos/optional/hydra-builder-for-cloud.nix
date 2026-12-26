@@ -19,7 +19,12 @@
         queueRunnerAddr = "http://${coordinator.networking.hostName}:${toString coordinator.services.hydra.queueRunner.grpc.port}";
         authorizationFile = config.sops.secrets.hydra-builder-token.path;
         settings = {
-          systems = [ pkgs.stdenv.hostPlatform.system ];
+          systems = [
+            pkgs.stdenv.hostPlatform.system
+            "aarch64-linux"
+            "x86_64-linux"
+            "i686-linux"
+          ];
           supportedFeatures = [
             "kvm"
             "big-parallel"
