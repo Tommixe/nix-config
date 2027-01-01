@@ -2,6 +2,10 @@
 
 Multi-host declarative NixOS + Home Manager setup. Currently ~12 hosts: lp01, hpx360, ws01/02, server01/02, cloud01, dev01, rpi01, lxc01/02.
 
+## Monitoring
+
+Read-only infrastructure monitoring suite and access model: [docs/infra-monitoring.md](docs/infra-monitoring.md).
+
 ## Flake Structure
 
 `flake.nix` uses `flake-parts` + `import-tree` to auto-discover modules under `modules/`. Inputs include nixpkgs (26.05 + unstable), home-manager (stable + unstable), sops-nix, impermanence, disko, hermes-agent, nixos-hardware, nix-colors, hyprwm-contrib, etc.
