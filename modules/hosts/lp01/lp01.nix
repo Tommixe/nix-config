@@ -27,6 +27,7 @@
         printerhp
         ssh-serve-store
         sops
+        monitor
         #systemd-boot
         lanzaboote
         #systemd-initrd

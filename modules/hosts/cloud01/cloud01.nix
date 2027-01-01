@@ -33,6 +33,7 @@
         auto-upgrade
         # portainer commented out
         sops
+        monitor
         imp # optional to enable persistence i.e. create /persist directories to be preserved by impermanence, can be used without ephemeral-btrfs-lvm
         imp-options # This module must be always turn on even if imp is off automatically add persist directories for some services
       ];
