@@ -25,6 +25,7 @@
         printerhp
         ssh-serve-store
         sops
+        monitor
         systemd-boot
         #systemd-initrd
         ephemeral-btrfs # This module will create an ephemeral btrfs root on top of lvm, the module imp is required to manage persistence

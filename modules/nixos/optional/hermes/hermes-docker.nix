@@ -17,6 +17,7 @@
             ];
             volumes = [
               "${dataDir}:/opt/data"
+              "/nix/store:/nix/store:ro"
             ];
             environment = {
             };
