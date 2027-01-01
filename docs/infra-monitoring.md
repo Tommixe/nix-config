@@ -36,6 +36,7 @@ The `monitor` user is enrolled on `lp01`, `ws02`, `cloud01`, `hpx360`,
 | `services` | `systemctl is-system-running` and failed service units. | `CRIT` for failed service units (aggregated); `WARN` for non-running state without failed units. |
 | `nixos` | `nixos-rebuild list-generations --json` and the closure of `/run/current-system`. | `INFO` when the current generation changes (system updated/new store paths); baseline established silently on first run; `INFO` if the store changes without a generation change. |
 | `intrusion` | Failed SSH login count since boot (delta) and listening TCP endpoints (set diff). | `WARN` for new failed SSH attempts (delta, counter resets on reboot are silent); `WARN` for newly opened TCP listening endpoints. |
+| `cve` | Reads `/run/current-system` closure over SSH and matches installed package name/version against the public Nixpkgs security tracker digest (`nixkeeper/digest-vulnerabilities`). Only published issues with issue status `affected` are considered; version constraints from the tracker suggestions are evaluated. | First run establishes a baseline silently (`OK` finding in report body). A newly appearing affected package/CVE is `CRIT` if high/critical, `WARN` otherwise. An unchanged set is silent; a resolved item is `INFO`. Digest unreachable → `CRIT` check failure. |
 
 Severity levels: `CRIT` / `WARN` / `INFO` reach the phone digest; `OK` lines
 stay in the report body only.
@@ -56,8 +57,7 @@ stay in the report body only.
 ## Deliberately not checked yet / known limitations
 
 - Backups: no backup job targets are configured or checked yet.
-- CVEs: no CVE/vulnerability feed check yet; package inventory is collected by
-  the `nixos` check but not compared to an advisory source.
+- CVEs: coverage depends on the third-party `nixkeeper/digest-vulnerabilities` snapshot (Nixpkgs security tracker); it is not a direct NVD/OSV scan. Package matching is by store-path name against tracker package names, and versions are compared with a simple Nix-ish version comparator against the tracker's affected-version constraints. As of onboarding on `lp01` (2027-01-01) the baseline is 122 affected package/CVE pairs across 51 packages.
 - Intrusion: only failed SSH logins and new TCP listening ports are checked;
   no file-integrity monitoring, no UDP socket tracking, no auth-success anomaly
   detection, no network IDS.
