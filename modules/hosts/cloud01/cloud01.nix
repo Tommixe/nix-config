@@ -45,6 +45,14 @@
 
     nixpkgs.config.allowUnfree = true;
 
+    # Public VPS: key-only SSH. Password and keyboard-interactive auth were
+    # enabled by the NixOS defaults; disable them and root login.
+    services.openssh.settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+    };
+
 
     # Slows down write operations considerably
     nix.settings.auto-optimise-store = false;
