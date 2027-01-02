@@ -13,6 +13,9 @@
       services.zabbixServer = {
         enable = true;
         package = pkgs.zabbix74.server;
+        # Only the local web frontend talks to the server; no need to expose
+        # the trapper on the tailnet.
+        listen.ip = "127.0.0.1";
         database.type = "pgsql";
         extraPackages = with pkgs; [
           nettools
@@ -27,7 +30,7 @@
         httpd.virtualHost = {
           listen = [
             {
-              ip = "*";
+              ip = "127.0.0.1";
               port = 8080;
             }
           ];
@@ -38,7 +41,7 @@
         "zabbix.tzero.it" = {
           forceSSL = true;
           enableACME = true;
-          locations."/".proxyPass = "http://localhost:8080";
+          locations."/".proxyPass = "http://127.0.0.1:8080";
           extraConfig = ''
             proxy_set_header  X-Script-Name /;
             proxy_set_header  X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -53,11 +56,5 @@
         package = lib.mkForce pkgs.zabbix74.agent2;
         server = "cloud01,127.0.0.1";
       };
-
-      # Open necessary ports
-      networking.firewall.interfaces.tailscale0.allowedTCPPorts = [
-        8080
-        10051
-      ];
     };
 }
